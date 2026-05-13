@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Leaderboard - Top Performers</h2>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student Name</th>
+                        <th>Quizzes Taken</th>
+                        <th>Average Percentage</th>
+                        <th>Total Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in leaderboard %}
+                    <tr>
+                        <td>
+                            {% if loop.index == 1 %}
+                                🏆 Gold
+                            {% elif loop.index == 2 %}
+                                🥈 Silver
+                            {% elif loop.index == 3 %}
+                                🥉 Bronze
+                            {% else %}
+                                #{{ loop.index }}
+                            {% endif %}
+                        </td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.quizzes_taken }}</td>
+                        <td>
+                            <div class="progress">
+                                <div class="progress-bar bg-{{ 'success' if student.avg_percentage >= 60 else 'warning' if student.avg_percentage >= 40 else 'danger' }}" 
+                                     style="width: {{ student.avg_percentage }}%">
+                                    {{ student.avg_percentage|round }}%
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ student.total_score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

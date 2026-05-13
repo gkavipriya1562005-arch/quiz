@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <i class="fas fa-users"></i>
+            <h3>{{ total_students }}</h3>
+            <p>Total Students</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h3>{{ total_teachers }}</h3>
+            <p>Total Teachers</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card bg-warning">
+            <i class="fas fa-clock"></i>
+            <h3>{{ pending_teachers }}</h3>
+            <p>Pending Approvals</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <i class="fas fa-question-circle"></i>
+            <h3>{{ total_quizzes }}</h3>
+            <p>Total Quizzes</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5>Pending Teacher Applications</h5>
+            </div>
+            <div class="card-body text-center">
+                <h1>{{ pending_teachers }}</h1>
+                <a href="{{ url_for('approve_teachers') }}" class="btn btn-warning">Review Applications</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('manage_subjects') }}" class="btn btn-primary mb-2 w-100">
+                    <i class="fas fa-book"></i> Manage Subjects
+                </a>
+                <a href="{{ url_for('admin_view_results') }}" class="btn btn-info w-100">
+                    <i class="fas fa-chart-line"></i> View All Results
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Recent Quiz Results</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr><th>Student</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Status</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    {% for result in recent_results %}
+                    <tr>
+                        <td>{{ result.student.name }}</td>
+                        <td>{{ result.quiz.title }}</td>
+                        <td>{{ result.score }}/{{ result.total_marks }}</td>
+                        <td>{{ result.percentage|round }}%</td>
+                        <td><span class="badge bg-{{ 'success' if result.status == 'pass' else 'danger' }}">{{ result.status|upper }}</span></td>
+                        <td>{{ result.completed_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

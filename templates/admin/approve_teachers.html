@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Pending Teacher Applications</h2>
+
+<div class="card">
+    <div class="card-body">
+        {% if pending_teachers %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Qualifications</th>
+                        <th>Experience</th>
+                        <th>Expertise</th>
+                        <th>Applied Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user, application in pending_teachers %}
+                    <tr>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>{{ application.qualification[:50] }}...</td>
+                        <td>{{ application.experience[:50] }}...</td>
+                        <td>{{ application.subject_expertise }}</td>
+                        <td>{{ application.applied_date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('approve_teacher', user_id=user.id) }}" class="btn btn-success btn-sm" onclick="return confirm('Approve this teacher?')">
+                                <i class="fas fa-check"></i> Approve
+                            </a>
+                            <a href="{{ url_for('reject_teacher', user_id=user.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Reject this teacher?')">
+                                <i class="fas fa-times"></i> Reject
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">No pending teacher applications!</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

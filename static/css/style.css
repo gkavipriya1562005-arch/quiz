@@ -1,0 +1,552 @@
+/* ==================== FRESH AQUA THEME - COMPLETELY NEW ==================== */
+:root {
+    --aqua-dark: #0a3d62;
+    --aqua-light: #3c6382;
+    --coral: #ff6b6b;
+    --mint: #78e08f;
+    --sunset: #f8c291;
+    --ocean: #0abde3;
+    --forest: #218c74;
+    --berry: #b71540;
+    --cream: #f5f6fa;
+    --shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background: var(--cream);
+    color: #2f3542;
+    line-height: 1.6;
+}
+
+/* ==================== WAVY NAVBAR ==================== */
+.navbar {
+    background: var(--aqua-dark) !important;
+    padding: 1rem 0;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: repeating-linear-gradient(45deg, var(--aqua-dark), var(--aqua-dark) 20px, var(--aqua-light) 20px, var(--aqua-light) 40px);
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: white !important;
+    letter-spacing: 1px;
+}
+
+.navbar-brand i {
+    color: var(--coral);
+    margin-right: 8px;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 600;
+    margin: 0 10px;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--sunset) !important;
+    transform: translateY(-3px);
+}
+
+/* ==================== BRUTALIST CARDS ==================== */
+.card {
+    border: none;
+    border-radius: 8px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--coral);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background: var(--aqua-dark);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+}
+
+.card-header h2, .card-header h3, .card-header h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* ==================== DASHBOARD CARDS ==================== */
+.dashboard-card {
+    background: white;
+    border-left: 8px solid;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card:nth-child(1) { border-left-color: var(--coral); }
+.dashboard-card:nth-child(2) { border-left-color: var(--mint); }
+.dashboard-card:nth-child(3) { border-left-color: var(--ocean); }
+.dashboard-card:nth-child(4) { border-left-color: var(--berry); }
+
+.dashboard-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: rgba(0,0,0,0.02);
+    transform: rotate(45deg) translate(30px, -30px);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.dashboard-card i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.dashboard-card i.fa-users { color: var(--coral); }
+.dashboard-card i.fa-box { color: var(--mint); }
+.dashboard-card i.fa-dollar { color: var(--ocean); }
+.dashboard-card i.fa-chart { color: var(--berry); }
+
+.dashboard-card h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--aqua-dark);
+    margin: 10px 0;
+}
+
+.dashboard-card p {
+    color: #747d8c;
+    font-weight: 600;
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* ==================== RETRO BUTTONS ==================== */
+.btn {
+    border-radius: 30px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--aqua-dark);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--aqua-light);
+    transform: scale(0.98);
+}
+
+.btn-success {
+    background: var(--forest);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--coral);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--sunset);
+    color: var(--aqua-dark);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--aqua-dark);
+    color: var(--aqua-dark);
+}
+
+.btn-outline:hover {
+    background: var(--aqua-dark);
+    color: white;
+}
+
+/* ==================== SIMPLE FORMS ==================== */
+.form-control, .form-select {
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    transition: all 0.2s;
+    background: white;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--coral);
+    box-shadow: none;
+    outline: none;
+}
+
+.form-label {
+    font-weight: 700;
+    color: var(--aqua-dark);
+    margin-bottom: 0.5rem;
+}
+
+/* ==================== CLEAN TABLE ==================== */
+.table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: var(--aqua-dark);
+    color: white;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+}
+
+.table tbody tr {
+    transition: all 0.2s;
+}
+
+.table tbody tr:hover {
+    background: #f1f2f6;
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+/* ==================== STICKER BADGES ==================== */
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+.badge.bg-success { background: var(--forest) !important; }
+.badge.bg-danger { background: var(--coral) !important; }
+.badge.bg-warning { background: var(--sunset) !important; color: var(--aqua-dark); }
+.badge.bg-info { background: var(--ocean) !important; }
+
+/* ==================== SIMPLE PROGRESS ==================== */
+.progress {
+    border-radius: 10px;
+    height: 20px;
+    background: #dfe6e9;
+}
+
+.progress-bar {
+    background: var(--coral);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 20px;
+}
+
+/* ==================== MODAL STYLES ==================== */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-header {
+    background: var(--aqua-dark);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/* ==================== ALERTS ==================== */
+.alert {
+    border-radius: 8px;
+    border: none;
+    border-left: 5px solid;
+    background: white;
+    padding: 1rem 1.2rem;
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert-success { border-left-color: var(--forest); color: var(--forest); }
+.alert-danger { border-left-color: var(--coral); color: var(--coral); }
+.alert-warning { border-left-color: var(--sunset); color: #e67e22; }
+.alert-info { border-left-color: var(--ocean); color: var(--ocean); }
+
+/* ==================== PRODUCT CARDS ==================== */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+}
+
+.product-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--aqua-dark), var(--aqua-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image i {
+    font-size: 5rem;
+    color: white;
+}
+
+.product-info {
+    padding: 1.2rem;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--aqua-dark);
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--coral);
+}
+
+/* ==================== CART ITEMS ==================== */
+.cart-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+}
+
+.cart-item:hover {
+    background: #f1f2f6;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-title {
+    font-weight: 800;
+    color: var(--aqua-dark);
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    background: var(--aqua-dark);
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quantity-btn:hover {
+    background: var(--coral);
+    transform: scale(1.1);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .dashboard-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .dashboard-card i {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+    }
+    
+    .product-image {
+        height: 150px;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* ==================== CUSTOM CHECKBOX ==================== */
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.custom-checkbox input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--coral);
+}
+
+/* ==================== RATING STARS ==================== */
+.rating {
+    color: var(--sunset);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+/* ==================== SIMPLE SCROLLBAR ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #dfe6e9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--coral);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--aqua-dark);
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .dashboard-card, .product-card {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background: var(--aqua-dark);
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-coral { color: var(--coral); }
+.text-aqua { color: var(--aqua-dark); }
+.bg-cream { background: var(--cream); }
+
+.shadow-sm { box-shadow: var(--shadow); }
+.rounded-8 { border-radius: 8px; }
+
+.hover-lift {
+    transition: transform 0.2s;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--cream);
+    border-top: 4px solid var(--coral);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

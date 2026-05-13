@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <!-- HEADER -->
+        <div class="card-header bg-primary text-white">
+            <h3>{{ quiz.title }}</h3>
+        </div>
+
+        <div class="card-body">
+
+            <!-- QUIZ DETAILS -->
+            <p>{{ quiz.description }}</p>
+
+            <p>
+                <strong>Duration:</strong>
+                {{ quiz.duration_minutes }} Minutes
+            </p>
+
+            <p>
+                <strong>Total Marks:</strong>
+                {{ quiz.total_marks }}
+            </p>
+
+            <!-- TIMER -->
+            <div class="alert alert-danger text-center">
+
+                <h4>
+                    Time Left :
+                    <span id="timer"></span>
+                </h4>
+
+            </div>
+
+            <hr>
+
+            <!-- QUESTIONS -->
+            {% if questions %}
+
+            <form method="POST">
+
+                {% for question in questions %}
+
+                <div class="mb-4">
+
+                    <h5>
+                        Q{{ loop.index }}.
+                        {{ question.question_text }}
+                    </h5>
+
+                    <!-- OPTION A -->
+                    <div class="form-check mt-2">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="question_{{ question.id }}"
+                               value="A"
+                               required>
+
+                        <label class="form-check-label">
+                            {{ question.option_a }}
+                        </label>
+
+                    </div>
+
+                    <!-- OPTION B -->
+                    <div class="form-check">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="question_{{ question.id }}"
+                               value="B">
+
+                        <label class="form-check-label">
+                            {{ question.option_b }}
+                        </label>
+
+                    </div>
+
+                    <!-- OPTION C -->
+                    <div class="form-check">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="question_{{ question.id }}"
+                               value="C">
+
+                        <label class="form-check-label">
+                            {{ question.option_c }}
+                        </label>
+
+                    </div>
+
+                    <!-- OPTION D -->
+                    <div class="form-check">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="question_{{ question.id }}"
+                               value="D">
+
+                        <label class="form-check-label">
+                            {{ question.option_d }}
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                {% endfor %}
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit"
+                        class="btn btn-success">
+                    Submit Quiz
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <!-- NO QUESTIONS -->
+            <div class="alert alert-warning">
+
+                No questions added for this quiz.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TIMER SCRIPT -->
+<script>
+
+    // Duration in seconds
+    let timeLeft = parseInt("{{ quiz.duration_minutes }}") * 60;
+
+    function updateTimer() {
+
+        let minutes = Math.floor(timeLeft / 60);
+
+        let seconds = timeLeft % 60;
+
+        // Leading zero
+        if (seconds < 10) {
+            seconds = "0" + seconds;
+        }
+
+        // Show timer
+        document.getElementById("timer").innerHTML =
+            minutes + ":" + seconds;
+
+        // Time finished
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            alert("Time is up! Quiz will be submitted.");
+
+            let quizForm = document.querySelector("form");
+
+            if (quizForm) {
+                quizForm.submit();
+            }
+        }
+
+        timeLeft--;
+
+    }
+
+    // Initial call
+    updateTimer();
+
+    // Run every second
+    let timerInterval = setInterval(updateTimer, 1000);
+
+</script>
+
+{% endblock %}

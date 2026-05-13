@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Student Dashboard</h2>
+
+    <!-- Dashboard Cards -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 text-center p-3">
+
+                <div class="card-body">
+                    <i class="fas fa-question-circle fa-3x text-primary mb-3"></i>
+
+                    <h3>{{ total_quizzes }}</h3>
+
+                    <p class="text-muted">Available Quizzes</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 text-center p-3">
+
+                <div class="card-body">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+
+                    <h3>{{ total_completed }}</h3>
+
+                    <p class="text-muted">Completed Quizzes</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow border-0 text-center p-3">
+
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-3x text-warning mb-3"></i>
+
+                    <h3>{{ average_score|round }}%</h3>
+
+                    <p class="text-muted">Average Score</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+
+        <!-- Available Quizzes -->
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Available Quizzes</h5>
+                </div>
+
+                <div class="card-body">
+
+                    {% if available_quizzes %}
+
+                        {% for quiz in available_quizzes %}
+
+                            {% if quiz.id not in completed_ids %}
+
+                            <div class="border rounded p-3 mb-3">
+
+                                <h5>{{ quiz.title }}</h5>
+
+                                <p class="text-muted">
+                                    {{ quiz.description }}
+                                </p>
+
+                                <small>
+                                    <strong>Subject:</strong>
+                                    {{ quiz.subject.name }}
+                                </small>
+
+                                <br>
+
+                                <small>
+                                    <strong>Duration:</strong>
+                                    {{ quiz.duration_minutes }} mins
+                                </small>
+
+                                <br>
+
+                                <small>
+                                    <strong>Total Marks:</strong>
+                                    {{ quiz.total_marks }}
+                                </small>
+
+                                <br><br>
+
+                                <a href="{{ url_for('take_quiz', quiz_id=quiz.id) }}"
+                                   class="btn btn-primary btn-sm">
+                                    Start Quiz
+                                </a>
+
+                            </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>No quizzes available at the moment.</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Completed Quizzes -->
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Recently Completed</h5>
+                </div>
+
+                <div class="card-body">
+
+                    {% if completed_quizzes %}
+
+                        {% for result in completed_quizzes[:5] %}
+
+                        <div class="border rounded p-3 mb-3">
+
+                            <h5>{{ result.quiz.title }}</h5>
+
+                            <span class="badge bg-{{ 'success' if result.status == 'pass' else 'danger' }}">
+                                {{ result.status|upper }}
+                            </span>
+
+                            <br><br>
+
+                            <small>
+                                <strong>Score:</strong>
+                                {{ result.score }}/{{ result.total_marks }}
+                            </small>
+
+                            <br>
+
+                            <small>
+                                <strong>Percentage:</strong>
+                                {{ result.percentage|round }}%
+                            </small>
+
+                            <br><br>
+
+                            <a href="{{ url_for('view_result', result_id=result.id) }}"
+                               class="btn btn-info btn-sm text-white">
+                                View Details
+                            </a>
+
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>No quizzes completed yet.</p>
+
+                    {% endif %}
+
+                    <a href="{{ url_for('my_results') }}"
+                       class="btn btn-primary w-100 mt-2">
+                        View All Results
+                    </a>
+
+                    <a href="{{ url_for('leaderboard') }}"
+                       class="btn btn-warning w-100 mt-2">
+                        View Leaderboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

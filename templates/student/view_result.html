@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>Quiz Result: {{ quiz.title }}</h3>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-{{ 'success' if result.status == 'pass' else 'danger' }} text-center">
+            <h4>You {{ result.status|upper }}!</h4>
+            <h5>Score: {{ result.score }}/{{ result.total_marks }} ({{ result.percentage|round }}%)</h5>
+            <p>Completed on: {{ result.completed_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+        
+        <h4>Question Review:</h4>
+        {% for question in questions %}
+        <div class="mb-3 p-3 border rounded">
+            <p><strong>Q{{ loop.index }}. {{ question.question_text }}</strong></p>
+            <div class="ms-3">
+                <p class="{% if question.correct_answer == 'A' %}text-success{% endif %}">
+                    A) {{ question.option_a }}
+                    {% if question.correct_answer == 'A' %} <i class="fas fa-check-circle text-success"></i> (Correct){% endif %}
+                </p>
+                <p class="{% if question.correct_answer == 'B' %}text-success{% endif %}">
+                    B) {{ question.option_b }}
+                    {% if question.correct_answer == 'B' %} <i class="fas fa-check-circle text-success"></i> (Correct){% endif %}
+                </p>
+                <p class="{% if question.correct_answer == 'C' %}text-success{% endif %}">
+                    C) {{ question.option_c }}
+                    {% if question.correct_answer == 'C' %} <i class="fas fa-check-circle text-success"></i> (Correct){% endif %}
+                </p>
+                <p class="{% if question.correct_answer == 'D' %}text-success{% endif %}">
+                    D) {{ question.option_d }}
+                    {% if question.correct_answer == 'D' %} <i class="fas fa-check-circle text-success"></i> (Correct){% endif %}
+                </p>
+                <p>
+                    <strong>Your answer:</strong> 
+                    <span class="badge bg-{{ 'success' if answers[question.id|string] == question.correct_answer else 'danger' }}">
+                        {{ answers.get(question.id|string, 'Not answered') }}
+                    </span>
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+        
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+        <a href="{{ url_for('my_results') }}" class="btn btn-info">View All Results</a>
+    </div>
+</div>
+{% endblock %}

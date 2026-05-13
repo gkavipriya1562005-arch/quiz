@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-5">
+            <div class="card-body">
+                <h3 class="text-center mb-4">Welcome to Quiz Master</h3>
+                <p class="text-center">Test your knowledge with online quizzes!</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <i class="fas fa-user-graduate fa-3x text-primary"></i>
+                            <p>Student Registration</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerStudent">
+                                Register as Student
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <i class="fas fa-chalkboard-teacher fa-3x text-warning"></i>
+                            <p>Teacher Registration</p>
+                            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerTeacher">
+                                Register as Teacher
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <i class="fas fa-sign-in-alt fa-3x text-success"></i>
+                            <p>Login</p>
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#login">
+                                Login
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="login" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <div class="alert alert-info">
+                        <small>Demo Account:<br>
+                        Admin: admin@quiz.com / admin123</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Student Registration Modal -->
+<div class="modal fade" id="registerStudent" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Student Registration</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('register_student') }}">
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <input type="text" name="name" placeholder="Full Name" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="email" name="email" placeholder="Email" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="tel" name="phone" placeholder="Phone" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="password" name="password" placeholder="Password" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Teacher Registration Modal -->
+<div class="modal fade" id="registerTeacher" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Teacher Registration</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('register_teacher') }}">
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <input type="text" name="name" placeholder="Full Name" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="email" name="email" placeholder="Email" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="tel" name="phone" placeholder="Phone" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <textarea name="qualification" placeholder="Qualifications" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <textarea name="experience" placeholder="Teaching Experience" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="subject_expertise" placeholder="Subject Expertise (comma separated)" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="password" name="password" placeholder="Password" class="form-control" required>
+                    </div>
+                    <div class="alert alert-warning">
+                        <small>Your application will be reviewed by admin. You'll get access after approval.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-warning">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
